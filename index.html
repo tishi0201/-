@@ -133,7 +133,7 @@ const DEFAULT_LEGEND = [
 "C=集中治療/手術/VAD","カテ=カテ室","CIED=CIED担当","外来=CIED外来",
 "ME=ME機器管理室","T=院内機器トラブル対応担当",
 "早=透析室早出","日=透析室日勤","遅=透析室遅出","準夜=透析室準夜","F=定時退勤",
-"腹=PD","M=透析メンテ","L=透析リーダー","ET=（意味を入力してください）",
+"腹=PD","M=透析メンテ","L=透析リーダー","ET=エンドトキシン測定担当",
 "夜=夜勤（17:00〜翌9:00）","明=夜勤明け","★=出張","有休=有給休暇","休=週休","半休=半休",
 "介休=介護・看護休暇","特休=特別有給休暇","●=振休（1日）","◆=振休（半日）","夏=夏季休暇",
 "①=カテオンコール","②=ICU病棟オンコール","③=人工心肺オンコール","④=人工心肺オンコール",
@@ -162,6 +162,7 @@ function loadState(){
   s.sel = s.sel || [];
   s.me = s.me || "";
   s.legend = s.legend || DEFAULT_LEGEND;
+  if (s.legend === DEFAULT_LEGEND.replace("ET=エンドトキシン測定担当", "ET=（意味を入力してください）")) s.legend = DEFAULT_LEGEND;
   s.groups = s.groups || DEFAULT_GROUPS;
   if (s.groups === DEFAULT_GROUPS.replace("C,日勤,遅出", "C")) s.groups = DEFAULT_GROUPS;
   s.weeks = s.weeks || {};
